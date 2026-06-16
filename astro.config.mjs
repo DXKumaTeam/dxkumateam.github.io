@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import lucode from 'lucode-starlight';
+import { satteri } from '@astrojs/markdown-satteri';
 
 // https://astro.build/config
 export default defineConfig({
@@ -32,6 +33,9 @@ export default defineConfig({
                 '@fontsource-variable/noto-sans-sc/wght.css',
                 './src/styles/custom.css',
             ],
+            markdown: {
+                processor: satteri(),
+            },
             sidebar: [
                 {
                     label: '用户指南',
