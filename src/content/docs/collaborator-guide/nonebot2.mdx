@@ -1,5 +1,51 @@
 ---
 title: Nonebot 2
+description: NoneBot2框架简介与开发指南
 ---
 
+## 简介
 
+[NoneBot2](https://v2.nonebot.dev/)是一个跨平台的Python异步机器人框架，迪拉熊Bot基于该框架开发。NoneBot2提供了完善的插件系统、事件处理机制和协议适配器支持，使得Bot开发更加模块化和可维护。
+
+## 核心概念
+
+### 插件系统
+
+NoneBot2采用插件化架构，每个功能模块可以作为独立插件存在。迪拉熊Bot的功能（如查分、排卡、开字母等）均以插件形式组织，便于扩展和维护。
+
+### 适配器
+
+NoneBot2通过适配器支持不同的聊天协议：
+
+- **OneBot V11适配器**：用于普通版迪拉熊Bot，连接Lagrange、go-cqhttp等OneBot V11协议客户端
+- **QQ适配器**：用于官B版迪拉熊Bot，直接对接QQ官方API
+
+### 事件处理
+
+NoneBot2基于事件驱动模型，通过事件处理器（Matcher）响应不同类型的消息事件。迪拉熊Bot使用基于ALCONNA的跨平台指令解析，使得同一套指令可以同时适配两个版本。
+
+## 项目结构
+
+迪拉熊Bot的项目结构遵循NoneBot2的约定：
+
+- `bot.py`：入口文件，负责初始化和启动Bot
+- `kuma.conf`：配置文件，包含数据库连接、适配器设置、查分器Token等配置
+- 插件目录：各功能模块以插件形式组织
+
+## 配置文件
+
+项目使用`kuma.conf`作为配置文件（HOCON格式）。启动时，`bot.py`会自动将配置转写为临时`.env`文件供NoneBot框架读取。
+
+关键配置项包括：
+
+- **数据库连接**：`functions.database_url`和`memory.database_url`
+- **适配器设置**：`nonebot.listen_port`、`onebot.token`（普通版）或`nonebot.qq`（官B版）
+- **查分器Token**：`prober.diving_fish_token`和`prober.lxns_token`
+- **大模型API**（仅普通版）：`text`、`summary`、`vision`、`asr`、`tts`等节点
+
+## 开发资源
+
+- [NoneBot2 官方文档](https://v2.nonebot.dev/)
+- [NoneBot2 GitHub](https://github.com/nonebot/nonebot2)
+- [OneBot V11 标准](https://github.com/botuniverse/onebot-11)
+- [QQ适配器](https://github.com/nonebot/adapter-qq)
