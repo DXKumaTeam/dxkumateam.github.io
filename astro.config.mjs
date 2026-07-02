@@ -111,6 +111,7 @@ export default defineConfig({
                             items: [
                                 { label: '简介', link: '/collaborator-guide/bot-intro/' },
                                 { label: 'Nonebot 2', link: '/collaborator-guide/nonebot2/' },
+                                { label: 'Agent框架', link: '/collaborator-guide/arise-intro/' },
                             ],
                         },
                         {
