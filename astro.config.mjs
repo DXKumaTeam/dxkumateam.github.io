@@ -33,6 +33,9 @@ export default defineConfig({
                 '@fontsource-variable/noto-sans-sc/wght.css',
                 './src/styles/custom.css',
             ],
+            components: {
+                Head: './src/components/Head.astro',
+            },
             markdown: {
                 processor: satteri(),
             },

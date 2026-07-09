@@ -1,3 +1,15 @@
 :root {
   --sl-font: 'Noto Sans SC Variable', serif;
 }
+
+.mermaid-diagram {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.mermaid-diagram svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
