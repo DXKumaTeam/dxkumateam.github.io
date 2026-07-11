@@ -4,54 +4,6 @@ title: 用户设置
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## 查询收藏品
-
-获取所有收藏品及其序号
-
-:::tip[你知道吗？]
-你也可以在[这里](/user-guide/collections/)找到收藏品及其序号
-:::
-
-:::note[注意]
-该指令仅普通版可用
-:::
-
-<Tabs syncKey="collection-type">
-  <TabItem label="姓名框">
-    ```regexp frame="none"
-    plates|plate|看姓名框
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    plate
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="背景">
-    ```regexp frame="none"
-    frames|frame|看背景
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    frame
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="头像">
-    ```regexp frame="none"
-    icons|icon|看头像
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    icon
-    ```
-    </details>
-  </TabItem>
-</Tabs>
-
 ## 设置收藏品
 
 为水鱼源设置收藏品
@@ -61,23 +13,23 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="bot-type">
   <TabItem label="官B版">
     ```regexp frame="none"
-    @迪拉熊 /设置收藏品 姓名框 <id:number>
+    @迪拉熊 /设置收藏品 姓名框 <name:string>
     ```
     <details>
     <summary>示例</summary>
     ```regexp frame="none"
-    @迪拉熊 /设置收藏品 姓名框 458001
+    @迪拉熊 /设置收藏品 姓名框 ♡でらっくま♡
     ```
     </details>
   </TabItem>
   <TabItem label="普通版">
     ```regexp frame="none"
-    ((set|s)plate|(设置|设)姓名框) <id:number>
+    ((set|s)plate|(设置|设)姓名框) <name:string>
     ```
     <details>
     <summary>示例</summary>
     ```regexp frame="none"
-    splate 458001
+    splate ♡でらっくま♡
     ```
     </details>
   </TabItem>
@@ -88,23 +40,23 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="bot-type">
   <TabItem label="官B版">
     ```regexp frame="none"
-    @迪拉熊 /设置收藏品 背景 <id:number>
+    @迪拉熊 /设置收藏品 背景 <name:string>
     ```
     <details>
     <summary>示例</summary>
     ```regexp frame="none"
-    @迪拉熊 /设置收藏品 背景 558001
+    @迪拉熊 /设置收藏品 背景 ♡でらっくま♡
     ```
     </details>
   </TabItem>
   <TabItem label="普通版">
     ```regexp frame="none"
-    ((set|s)frame|(设置|设)背景) <id:number>
+    ((set|s)frame|(设置|设)背景) <name:string>
     ```
     <details>
     <summary>示例</summary>
     ```regexp frame="none"
-    sframe 558001
+    sframe ♡でらっくま♡
     ```
     </details>
   </TabItem>
@@ -115,31 +67,31 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="bot-type">
   <TabItem label="官B版">
     ```regexp frame="none"
-    @迪拉熊 /设置收藏品 头像 <id:number>
+    @迪拉熊 /设置收藏品 头像 <name:string>
     ```
     <details>
     <summary>示例</summary>
     ```regexp frame="none"
-    @迪拉熊 /设置收藏品 头像 458001
+    @迪拉熊 /设置收藏品 头像 ♡でらっくま♡
     ```
     </details>
   </TabItem>
   <TabItem label="普通版">
     ```regexp frame="none"
-    ((set|s)icon|(设置|设)头像) <id:number>
+    ((set|s)icon|(设置|设)头像) <name:string>
     ```
     <details>
     <summary>示例</summary>
     ```regexp frame="none"
-    sicon 458001
+    sicon ♡でらっくま♡
     ```
     </details>
   </TabItem>
 </Tabs>
 
-| 参数 | 简介       | 类型 | 位数  | 重要度 | 示例     |
-| ---- | ---------- | ---- | ----- | ------ | -------- |
-| `id` | 收藏品序号 | 整数 | 1~6位 | 必填   | `458001` |
+| 参数   | 简介       | 类型 | 重要度 | 示例           |
+| ------ | ---------- | ---- | ------ | -------------- |
+| `name` | 收藏品名称 | 文字 | 必填   | `♡でらっくま♡` |
 
 ## 设置功能状态
 
