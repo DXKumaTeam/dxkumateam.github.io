@@ -58,12 +58,6 @@ export default defineConfig({
                                 { label: '开字母', link: '/user-guide/wordle/' },
                             ],
                         },
-                        {
-                            label: '额外信息',
-                            items: [
-                                { label: '收藏品列表', link: '/user-guide/collections/' },
-                            ],
-                        },
                     ],
                 },
                 {
