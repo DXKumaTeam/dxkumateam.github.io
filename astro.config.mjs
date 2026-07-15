@@ -27,7 +27,7 @@ export default defineConfig({
             lastUpdated: true,
             plugins: [
                 lucode({
-                    footerText: "迪拉熊Bot团队呈现 [Starlight](https://starlight.astro.build/)提供支持 本站内容采用[署名—相同方式共享 4.0 协议国际版](https://creativecommons.org/licenses/by-sa/4.0/)授权 本项目与华立科技及世嘉飞舞无关",
+                    footerText: "迪拉熊Bot团队呈现 [Starlight](https://starlight.astro.build/)提供支持 由[Codeberg Pages](https://codeberg.page)提供托管 本站内容采用[署名—相同方式共享 4.0 协议国际版](https://creativecommons.org/licenses/by-sa/4.0/)授权 本项目与华立科技及世嘉飞舞无关",
                 }),
             ],
             customCss: [
