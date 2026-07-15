@@ -1,0 +1,29 @@
+# Deploy Starlight site to Codeberg Pages via Forgejo Actions
+name: Deploy Starlight site to Codeberg Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: codeberg-small
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install
+      - name: Build with Starlight
+        run: bun run build
+      - name: Publish to Codeberg Pages
+        uses: actions/git-pages@v2
+        with:
+          site: https://www.dxkuma.bot/
+          server: codeberg.page
+          token: ${{ forge.token }}
+          source: dist/

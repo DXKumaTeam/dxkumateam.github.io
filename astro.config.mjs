@@ -6,6 +6,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 
 // https://astro.build/config
 export default defineConfig({
+    site: 'https://www.dxkuma.bot',
     integrations: [
         starlight({
             title: '迪拉熊Bot',
