@@ -20,9 +20,9 @@ export default defineConfig({
                     lang: 'zh-CN',
                 },
             },
-            social: [{ icon: 'codeberg', label: 'Codeberg', href: 'https://codeberg.org/ProjectKuma' }],
+            social: [{ icon: 'codeberg', label: '源域Code', href: 'https://code.srcz.one/ProjectKuma' }],
             editLink: {
-                baseUrl: 'https://codeberg.org/ProjectKuma/website/_edit/main',
+                baseUrl: 'https://code.srcz.one/ProjectKuma/website/_edit/main',
             },
             lastUpdated: true,
             plugins: [
