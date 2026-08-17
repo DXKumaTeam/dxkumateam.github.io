@@ -15,14 +15,14 @@ NoneBot2采用插件化架构，每个功能模块可以作为独立插件存在
 
 ### 适配器
 
-NoneBot2通过适配器支持不同的聊天协议：
+迪拉熊Bot在**同一个进程**里同时加载两个适配器，而不是二选一：
 
-- **OneBot V11适配器**：用于普通版迪拉熊Bot，连接Lagrange、go-cqhttp等OneBot V11协议客户端
-- **QQ适配器**：用于官B版迪拉熊Bot，直接对接QQ官方API
+- **OneBot V11适配器**：连接Lagrange、go-cqhttp等OneBot V11协议客户端，对应普通侧
+- **QQ适配器**：直接对接QQ官方机器人平台API，对应官B侧
 
-### 事件处理
+### 事件处理与指令系统
 
-NoneBot2基于事件驱动模型，通过事件处理器（Matcher）响应不同类型的消息事件。迪拉熊Bot使用基于ALCONNA的跨平台指令解析，使得同一套指令可以同时适配两个版本。
+NoneBot2基于事件驱动模型，通过事件处理器（Matcher）响应不同类型的消息事件。迪拉熊Bot自研了一套声明式的`Command`（基于`nonebot-plugin-alconna`的`UniMessage`），用同一份别名/参数定义同时服务两个适配器：消息开头的@段会被统一跳过，命令前缀（`command_start`，本项目配置为`迪拉熊`、`dlx`、`/`）在被@时自动变为可选。这意味着大多数指令在两侧写法高度相似，只是官B侧必须先@迪拉熊才能让消息被推送过来。
 
 ## 项目结构
 
@@ -38,10 +38,12 @@ NoneBot2基于事件驱动模型，通过事件处理器（Matcher）响应不�
 
 关键配置项包括：
 
-- **数据库连接**：`functions.database_url`和`memory.database_url`
-- **适配器设置**：`nonebot.listen_port`、`onebot.token`（普通版）或`nonebot.qq`（官B版）
+- **数据库连接**：`functions.database_url`
+- **对象存储**：`storage`节点下的S3/MinIO连接信息（图库图片依赖公网可访问的URL）
+- **OneBot设置**：`nonebot.listen_port`、`onebot.token`
+- **QQ官方机器人设置**：`qq.id`、`qq.token`、`qq.secret`——与上面的OneBot设置同时存在于同一份配置里，不是二选一
 - **查分器Token**：`prober.diving_fish_token`和`prober.lxns_token`
-- **大模型API**（仅普通版）：`text`、`summary`、`vision`、`asr`、`tts`等节点
+- **语音合成API**：`tts`节点下配置TTS服务的`base_url`、`api_key`和`model`
 
 ## 开发资源
 

@@ -54,7 +54,6 @@ export default defineConfig({
                         {
                             label: '功能介绍',
                             items: [
-                                { label: 'RP对话', link: '/user-guide/llm/' },
                                 { label: '排卡', link: '/user-guide/queue/' },
                                 { label: '开字母', link: '/user-guide/wordle/' },
                             ],
@@ -85,20 +84,15 @@ export default defineConfig({
                 {
                     label: '更新日志',
                     items: [
-                        {
-                            label: 'Bot前端',
-                            items: [
-                                { label: '普通版', link: '/changelog/ob11/' },
-                                { label: '官B版', link: '/changelog/qq/' },
-                            ],
-                        },
+                        { label: 'Bot前端', link: '/changelog/dxkuma/' },
                         {
                             label: '后端服务',
                             items: [
                                 { label: '绘图服务（酸橙熊熊）', link: '/changelog/limekuma/' },
-                                { label: '查分器服务（柠檬熊熊）', link: '/changelog/prober/' },
+                                { label: '查分器服务（柠檬熊熊）', link: '/changelog/lemonkuma/' },
                             ],
                         },
+                        { label: '原“官B版”', link: '/changelog/qq/' },
                     ],
                 },
                 {
@@ -109,13 +103,19 @@ export default defineConfig({
                             items: [
                                 { label: '简介', link: '/collaborator-guide/bot-intro/' },
                                 { label: 'Nonebot 2', link: '/collaborator-guide/nonebot2/' },
-                                { label: 'Agent框架', link: '/collaborator-guide/arise-intro/' },
+                                { label: '行为日志', link: '/collaborator-guide/behavior-log/' },
                             ],
                         },
                         {
                             label: '绘图后端',
                             items: [
                                 { label: '简介', link: '/collaborator-guide/drawer-intro/' },
+                            ],
+                        },
+                        {
+                            label: 'Agent（dxkuma-agent）',
+                            items: [
+                                { label: '简介', link: '/collaborator-guide/arise-intro/' },
                             ],
                         },
                         {

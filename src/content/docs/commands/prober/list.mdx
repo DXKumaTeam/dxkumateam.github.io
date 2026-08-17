@@ -13,7 +13,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成使用等级进行筛选的成绩列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 等级 <level:number>+?
     ```
@@ -24,7 +24,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (list|成绩表|成绩列表|成绩表格) <level:number>+?
     ```
@@ -46,7 +46,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成使用版本进行筛选的成绩列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 版本 (真|超|檄|橙|晓|桃|樱|紫|堇|白|雪|辉|舞|熊|华|爽|煌|宙|星|祭|祝|双|宴|镜|彩) (绿|黄|红|紫|白)?
     ```
@@ -57,7 +57,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (list|成绩表|成绩列表|成绩表格) (真|超|檄|橙|晓|桃|樱|紫|堇|白|雪|辉|舞|熊|华|爽|煌|宙|星|祭|祝|双|宴|镜|彩) (绿|黄|红|紫|白)?
     ```
@@ -79,7 +79,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 寸止
     ```
@@ -90,7 +90,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (sunn|sun|cun|寸|🤏)(list|表|列表|表格)
     ```
@@ -112,7 +112,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 锁血
     ```
@@ -123,7 +123,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (suo|锁|🔒)(list|表|列表|表格)
     ```
@@ -141,7 +141,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成使用DX星星数量进行筛选的成绩列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 dx星 <value:number+>
     ```
@@ -152,7 +152,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     xx(list|表|列表|表格) <value:number+>
     ```
@@ -174,7 +174,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成使用评级进行筛选的成绩列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 评级 <value:string+>
     ```
@@ -185,7 +185,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     ra(list|表|列表|表格) <value:string+>
     ```
@@ -207,7 +207,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成使用完美无缺进行筛选的成绩列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 (完美|ap)
     ```
@@ -218,7 +218,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     ap(list|表|列表|表格)
     ```
@@ -236,7 +236,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成使用全连击进行筛选的成绩列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /成绩表 (全连|fc)
     ```
@@ -247,7 +247,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     fc(list|表|列表|表格)
     ```
@@ -265,7 +265,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 扫描所有明显异常的成绩
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /科技含量
     ```
@@ -276,7 +276,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     科技含量
     ```

@@ -5,7 +5,11 @@ description: Agent框架（arise）简介
 
 ## 概述
 
-arise（复生）是一个**平台无关的、拟人聊天陪伴型 LLM 代理内核**，以 NoneBot2 插件独立发布。
+arise（复生）是一个**平台无关的、拟人聊天陪伴型 LLM 智能体内核**，以 NoneBot2 插件独立发布，目前正在活跃开发中。
+
+:::note[注意]
+arise与dxkuma-bot是两个独立项目，不共享代码或部署。dxkuma-bot里曾经的"迪拉熊智能体"（RP对话）功能已经下线，未来会通过一个新的宿主项目——dxkuma-agent——接入arise重新提供，具体上线时间待定。
+:::
 
 ## 架构：core + host ports
 
@@ -13,7 +17,7 @@ arise（复生）是一个**平台无关的、拟人聊天陪伴型 LLM 代理�
 flowchart TB
     event(["平台事件"]) --> pre["前处理 port"]
 
-    subgraph host["host（如 dxkuma-bot-ob11）"]
+    subgraph host["host（如 dxkuma-agent）"]
         direction TB
         pre
 

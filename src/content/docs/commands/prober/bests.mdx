@@ -5,7 +5,7 @@ title: 评分对象曲目（B50）
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 :::tip[你知道吗？]
-普通版支持在以下指令中附带`@某人`以指定被查询者
+普通侧支持在以下指令中附带`@某人`以指定被查询者
 :::
 
 ## 标准
@@ -17,7 +17,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 标准
     ```
@@ -28,7 +28,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(b50|50)
     ```
@@ -46,7 +46,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 生成动态的标准评分对象曲目列表（B50）
 
 :::note[注意]
-该指令仅普通版可用
+该指令仅普通侧可用
 :::
 
 ```regexp frame="none"
@@ -65,7 +65,7 @@ dlxan
 生成于舞萌DX（无印）~舞萌DX2022期间实装的评分对象曲目列表（B40）
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) (旧版|b40)
     ```
@@ -76,7 +76,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(b40|40)
     ```
@@ -94,7 +94,7 @@ dlxan
 生成使用拟合难度进行计算的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 拟合
     ```
@@ -105,7 +105,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)((fit|fi)(50)?|f50)
     ```
@@ -123,7 +123,7 @@ dlxan
 生成使用DX分数达成率进行计算的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) (dx分|准度)
     ```
@@ -134,7 +134,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(sc(50)?|s50)
     ```
@@ -152,7 +152,7 @@ dlxan
 生成使用DX星星数量进行筛选的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) dx星 <value:number+>
     ```
@@ -163,7 +163,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(xx(50)?|x50) <value:number+>
     ```
@@ -185,7 +185,7 @@ dlxan
 生成使用评级进行筛选的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 评级 <value:string+>
     ```
@@ -196,7 +196,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(ra(50)?|r50) <value:string+>
     ```
@@ -218,7 +218,7 @@ dlxan
 生成使用完美无缺进行筛选的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) (完美|ap)
     ```
@@ -229,7 +229,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)ap(50)?
     ```
@@ -247,7 +247,7 @@ dlxan
 生成使用全连击进行筛选的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) (全连|fc)
     ```
@@ -258,7 +258,7 @@ dlxan
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)fc(50)?
     ```
@@ -280,7 +280,7 @@ dlxan
 :::
 
 :::note[注意]
-该指令仅普通版可用
+该指令仅普通侧可用
 :::
 
 :::note[注意]
@@ -303,7 +303,7 @@ dlxcf
 生成由你与他人的最佳成绩共同组成的评分对象曲目列表
 
 :::note[注意]
-该指令仅普通版可用
+该指令仅普通侧可用
 :::
 
 :::note[注意]
@@ -330,7 +330,7 @@ dlxco
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) (标准差|个人差)
     ```
@@ -341,7 +341,7 @@ dlxco
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(sd|fd)(50)?
     ```
@@ -359,7 +359,7 @@ dlxco
 不根据新/旧曲筛选，而是直接在所有成绩中取前50个DX评分最高的成绩生成评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 最佳
     ```
@@ -370,7 +370,7 @@ dlxco
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)((all|al)(50)?|b)
     ```
@@ -388,7 +388,7 @@ dlxco
 生成由理论最高成绩组成的评分对象曲目列表
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 理论 [rating:number]
     ```
@@ -399,7 +399,7 @@ dlxco
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(max|rr|ll|ma)(50)? [rating:number]
     ```
@@ -425,7 +425,7 @@ dlxco
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 寸止
     ```
@@ -436,7 +436,7 @@ dlxco
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(sunn|sun|cun|寸|🤏)(50)?
     ```
@@ -458,7 +458,7 @@ dlxco
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(评分对象曲目|b50) 锁血
     ```
@@ -469,7 +469,7 @@ dlxco
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (迪拉熊|dlx)(suo|锁|🔒)(50)?
     ```

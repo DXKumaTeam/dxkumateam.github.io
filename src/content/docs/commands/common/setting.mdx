@@ -11,7 +11,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ### 姓名框
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /设置收藏品 姓名框 <name:string>
     ```
@@ -22,7 +22,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     ((set|s)plate|(设置|设)姓名框) <name:string>
     ```
@@ -38,7 +38,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ### 背景
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /设置收藏品 背景 <name:string>
     ```
@@ -49,7 +49,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     ((set|s)frame|(设置|设)背景) <name:string>
     ```
@@ -65,7 +65,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ### 头像
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /设置收藏品 头像 <name:string>
     ```
@@ -76,7 +76,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     ((set|s)icon|(设置|设)头像) <name:string>
     ```
@@ -100,7 +100,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ### 定数分析
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /设置功能 定数分析 (启用|禁用)
     ```
@@ -111,7 +111,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (开启|启用|关闭|禁用|开|关)(定数|分数)(分析|推荐)
     ```
@@ -127,7 +127,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ### 代查
 
 :::note[注意]
-该指令仅普通版可用
+该指令仅普通侧可用
 :::
 
 ```regexp frame="none"
@@ -146,7 +146,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 设置数据来源查分器
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /(设置数据源|换源) (落雪|水鱼)
     ```
@@ -157,7 +157,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     ((切换|更换|换)|设置)(数据源|查分器|源) (落雪|水鱼)
     ```
@@ -174,6 +174,45 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 绑定其他平台的账号
 
+### 跨平台账号互通
+
+把普通侧和官B侧的账号关联到同一个迪拉熊内部用户，关联后排卡、图库、星星等数据在两侧共享，不会因为换一侧使用而重新积累。
+
+:::tip[你知道吗？]
+如果同一个真实群里普通侧和官B侧的迪拉熊都在，直接发送`绑定`（无需参数）即可——两个迪拉熊会同时收到这条广播，凭"两边同时看到了同一条消息"这个事实自动完成关联，不需要输入验证码
+:::
+
+```regexp frame="none"
+绑定
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+普通侧：绑定
+官B侧：@迪拉熊 绑定
+```
+</details>
+
+如果两侧的迪拉熊不在同一个群（或是私聊场景），改用验证码兜底：先在一侧发送`绑定验证码`获取一次性验证码，再到另一侧发送`确认绑定 <验证码>`（5分钟内有效）完成关联。
+
+```regexp frame="none"
+绑定验证码
+确认绑定 <code:string>
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+第一侧：绑定验证码
+第二侧：确认绑定 A1B2C3
+```
+</details>
+
+| 参数   | 简介   | 类型 | 重要度 | 示例     |
+| ------ | ------ | ---- | ------ | -------- |
+| `code` | 验证码 | 文字 | 必填   | `A1B2C3` |
+
 ### 落雪
 
 :::tip[你知道吗？]
@@ -181,7 +220,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 :::
 
 <Tabs syncKey="bot-type">
-  <TabItem label="官B版">
+  <TabItem label="官B侧">
     ```regexp frame="none"
     @迪拉熊 /绑定 落雪 <token:string>
     ```
@@ -192,7 +231,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
     ```
     </details>
   </TabItem>
-  <TabItem label="普通版">
+  <TabItem label="普通侧">
     ```regexp frame="none"
     (绑定|bind) 落雪 <token:string>
     ```
@@ -212,7 +251,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 ### QQ
 
 :::note[注意]
-该指令仅官B版可用
+该指令仅官B侧可用（该指令用于为无法直接获得真实QQ号的官B侧用户手动关联，普通侧本身已经是真实QQ号，不需要此指令）
 :::
 
 ```regexp frame="none"

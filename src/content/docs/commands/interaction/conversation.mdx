@@ -1,10 +1,6 @@
 ---
-title: Roleplay互动
+title: 趣味互动
 ---
-
-:::note[注意]
-以下指令仅普通版可用
-:::
 
 :::note[注意]
 以下指令仅群聊场景可用
@@ -21,7 +17,8 @@ title: Roleplay互动
 <details>
 <summary>示例</summary>
 ```regexp frame="none"
-xcdlx
+普通侧：xcdlx
+官B侧：@迪拉熊 xcdlx
 ```
 </details>
 
@@ -36,7 +33,8 @@ xcdlx
 <details>
 <summary>示例</summary>
 ```regexp frame="none"
-dlxwxhn
+普通侧：dlxwxhn
+官B侧：@迪拉熊 dlxwxhn
 ```
 </details>
 
@@ -51,7 +49,8 @@ dlxwxhn
 <details>
 <summary>示例</summary>
 ```regexp frame="none"
-迪拉熊你是熊还是狮子还是马桶圈
+普通侧：迪拉熊你是熊还是狮子还是马桶圈
+官B侧：@迪拉熊 迪拉熊你是熊还是狮子还是马桶圈
 ```
 </details>
 
@@ -74,7 +73,8 @@ dlxcum
 <details>
 <summary>示例</summary>
 ```regexp frame="none"
-dlxcum
+普通侧：dlxcum
+官B侧：@迪拉熊 dlxcum
 ```
 </details>
 
@@ -89,7 +89,8 @@ dlxcum
 <details>
 <summary>示例</summary>
 ```regexp frame="none"
-迪拉熊绝赞给你吃
+普通侧：迪拉熊绝赞给你吃
+官B侧：@迪拉熊 迪拉熊绝赞给你吃
 ```
 </details>
 
@@ -97,63 +98,21 @@ dlxcum
 
 戳迪拉熊的屁屁
 
+:::note[注意]
+该功能仅普通侧可用——双击头像是OneBot客户端特有的操作，QQ官方机器人平台没有对应的戳一戳事件
+:::
+
 ```regexp frame="none"
 {双击迪拉熊头像}
 ```
 
-## 迪拉熊智能体
-
-触发与智能体对话
-
-:::tip[你知道吗？]
-私聊场景无需@迪拉熊即可使用
-:::
-
-:::caution[注意！]
-使用普通版其他指令请勿@迪拉熊
-:::
-
-```regexp frame="none"
-@迪拉熊 <message:string>
-```
-
-<details>
-<summary>示例</summary>
-```regexp frame="none"
-@迪拉熊 你好
-```
-</details>
-
-| 参数      | 简介 | 类型 | 重要度 | 示例   |
-| --------- | ---- | ---- | ------ | ------ |
-| `message` | 消息 | 文字 | 必填   | `你好` |
-
-## 清空对话记忆
-
-清除当前Roleplay对话中的所有上下文
-
-:::note[注意]
-该功能每次消耗1000星星
-:::
-
-:::caution[注意！]
-记忆一旦移除不可恢复
-:::
-
-```regexp frame="none"
-(清除|清空|重置)(上下文|记忆)|大记忆清除术|(迪拉熊|dlx)忘记(我|一切)
-```
-
-<details>
-<summary>示例</summary>
-```regexp frame="none"
-重置记忆
-```
-</details>
-
 ## 复读
 
 触发复读功能
+
+:::note[注意]
+该功能仅普通侧可用——官B侧只能收到@了自己的消息，看不到群里其他人之间的普通聊天，因此无法判断是否有人在连续重复同一条消息
+:::
 
 ```regexp frame="none"
 {三人连续重复同一消息}
@@ -174,7 +133,8 @@ dlxcum
 <details>
 <summary>示例</summary>
 ```regexp frame="none"
-dlxsay 你好，我是迪拉熊
+普通侧：dlxsay 你好，我是迪拉熊
+官B侧：@迪拉熊 /say 你好，我是迪拉熊
 ```
 </details>
 
@@ -185,6 +145,10 @@ dlxsay 你好，我是迪拉熊
 ## 入群/退群通知
 
 触发入群/退群通知功能
+
+:::note[注意]
+退群通知仅普通侧可用——QQ官方机器人平台不支持在收到退群事件后主动发送消息
+:::
 
 ```regexp frame="none"
 {加入/退出群聊}
