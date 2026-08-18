@@ -2,8 +2,6 @@
 title: 成绩列表
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-
 :::tip[你知道吗？]
 以下指令支持在命令后指定页码
 :::
@@ -12,30 +10,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 生成使用等级进行筛选的成绩列表
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 等级 <level:number>+?
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 等级 14+
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    (list|成绩表|成绩列表|成绩表格) <level:number>+?
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    list 14+
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+(list|成绩表|成绩列表|成绩表格) <level:number>+?
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+list 14+
+```
+</details>
 
 | 参数    | 简介 | 类型 | 范围 | 重要度 | 示例 |
 | ------- | ---- | ---- | ---- | ------ | ---- |
@@ -45,30 +29,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 生成使用版本进行筛选的成绩列表
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 版本 (真|超|檄|橙|晓|桃|樱|紫|堇|白|雪|辉|舞|熊|华|爽|煌|宙|星|祭|祝|双|宴|镜|彩) (绿|黄|红|紫|白)?
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 版本 熊
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    (list|成绩表|成绩列表|成绩表格) (真|超|檄|橙|晓|桃|樱|紫|堇|白|雪|辉|舞|熊|华|爽|煌|宙|星|祭|祝|双|宴|镜|彩) (绿|黄|红|紫|白)?
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    list 熊
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+(list|成绩表|成绩列表|成绩表格) (真|超|檄|橙|晓|桃|樱|紫|堇|白|雪|辉|舞|熊|华|爽|煌|宙|星|祭|祝|双|宴|镜|彩)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+list 熊
+```
+</details>
 
 ## 按寸止筛选
 
@@ -78,30 +48,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 寸止标准为最低达成率减`绝赞50落与TAP粉之间取其小`
 :::
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 寸止
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 寸止
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    (sunn|sun|cun|寸|🤏)(list|表|列表|表格)
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    cunlist
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+(sunn|sun|cun|寸|🤏)(list|表|列表|表格)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+cunlist
+```
+</details>
 
 ## 按锁血筛选
 
@@ -111,59 +67,31 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 锁血标准为最低达成率加`绝赞50落与TAP粉之间取其小`
 :::
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 锁血
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 锁血
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    (suo|锁|🔒)(list|表|列表|表格)
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    suolist
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+(suo|锁|🔒)(list|表|列表|表格)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+suolist
+```
+</details>
 
 ## 按DX星数筛选
 
 生成使用DX星星数量进行筛选的成绩列表
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 dx星 <value:number+>
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 dx星 3 4 5
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    xx(list|表|列表|表格) <value:number+>
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    xxlist 3 4 5
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+xx(list|表|列表|表格) <value:number+>
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+xxlist 3 4 5
+```
+</details>
 
 | 参数    | 简介       | 类型         | 范围 | 重要度 | 示例    |
 | ------- | ---------- | ------------ | ---- | ------ | ------- |
@@ -173,30 +101,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 生成使用评级进行筛选的成绩列表
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 评级 <value:string+>
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 评级 sss+ sss
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    ra(list|表|列表|表格) <value:string+>
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    ralist sss+ sss
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+ra(list|表|列表|表格) <value:string+>
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+ralist sss+ sss
+```
+</details>
 
 | 参数    | 简介 | 类型         | 重要度 | 示例       |
 | ------- | ---- | ------------ | ------ | ---------- |
@@ -206,85 +120,43 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 生成使用完美无缺进行筛选的成绩列表
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 (完美|ap)
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 ap
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    ap(list|表|列表|表格)
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    aplist
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+ap(list|表|列表|表格)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+aplist
+```
+</details>
 
 ## 按FC筛选
 
 生成使用全连击进行筛选的成绩列表
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 (全连|fc)
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /成绩表 fc
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    fc(list|表|列表|表格)
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    fclist
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+fc(list|表|列表|表格)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+fclist
+```
+</details>
 
 ## 科技含量
 
 扫描所有明显异常的成绩
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp frame="none"
-    @迪拉熊 /科技含量
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /科技含量
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp frame="none"
-    科技含量
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    科技含量
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+科技含量|tech
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+科技含量
+```
+</details>

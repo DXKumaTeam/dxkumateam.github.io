@@ -107,15 +107,15 @@ export default defineConfig({
                             ],
                         },
                         {
-                            label: '绘图后端',
+                            label: '智能体框架',
                             items: [
-                                { label: '简介', link: '/collaborator-guide/drawer-intro/' },
+                                { label: '简介', link: '/collaborator-guide/arise-intro/' },
                             ],
                         },
                         {
-                            label: 'Agent（dxkuma-agent）',
+                            label: '绘图后端',
                             items: [
-                                { label: '简介', link: '/collaborator-guide/arise-intro/' },
+                                { label: '简介', link: '/collaborator-guide/drawer-intro/' },
                             ],
                         },
                         {

@@ -2,33 +2,78 @@
 title: Bot信息
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-
 ## 指令大全
 
 生成指令大全
 
-<Tabs syncKey="bot-type">
-  <TabItem label="官B侧">
-    ```regexp
-    @迪拉熊 /帮助
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    @迪拉熊 /帮助
-    ```
-    </details>
-  </TabItem>
-  <TabItem label="普通侧">
-    ```regexp
-    (迪拉熊|dlx)(help|指令|帮助)|指令大全
-    ```
-    <details>
-    <summary>示例</summary>
-    ```regexp frame="none"
-    dlxhelp
-    ```
-    </details>
-  </TabItem>
-</Tabs>
+```regexp frame="none"
+(迪拉熊|dlx)(help|指令|帮助)|指令大全
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+dlxhelp
+```
+</details>
+
+## 收藏品图鉴
+
+获取全部姓名框/背景/头像收藏品图鉴链接
+
+```regexp frame="none"
+(plate|frame|icon)s?|看(姓名框|背景|头像)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+plates
+```
+</details>
+
+## 机厅指令说明
+
+生成机厅相关指令说明
+
+:::note[注意]
+该指令仅群聊场景可用
+:::
+
+:::tip[你知道吗？]
+每天4点（UTC+8）会自动清零机厅卡数
+:::
+
+```regexp frame="none"
+(迪拉熊|dlx)([cp]k|[查排]卡)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+dlxck
+```
+</details>
+
+## 猜歌指令说明
+
+生成猜歌相关指令说明
+
+:::note[注意]
+该指令仅群聊场景可用
+:::
+
+:::tip[你知道吗？]
+游戏12小时内没人参与会自动结束
+:::
+
+```regexp frame="none"
+(迪拉熊|dlx)(猜歌|开字母|kzm)
+```
+
+<details>
+<summary>示例</summary>
+```regexp frame="none"
+dlxkzm
+```
+</details>

@@ -8,16 +8,16 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 以下指令仅群聊场景可用
 :::
 
-:::tip[你知道吗？]
-以下指令写法在普通侧、官B侧完全一致，官B侧只需要@迪拉熊并附带下面的指令文本即可（例如随机作品在官B侧发送`@迪拉熊 dlx`）
-:::
-
 ## 随机作品
 
 随机发送迪拉熊相关作品
 
 :::tip[你知道吗？]
 该功能可获得随机数量的星星
+:::
+
+:::tip[你知道吗？]
+图片类的随机作品消息可以点赞：普通侧对消息进行 QQ 表情回应点赞，官B侧点击消息下方的"👍点赞"按钮点赞，点赞数会显示在消息中
 :::
 
 <Tabs syncKey="gallery-type">
@@ -34,11 +34,11 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
   <TabItem label="NSFW图片">
     :::note[注意]
-    该指令仅色色版可用
+    该指令仅普通侧色色版可用
     :::
 
     ```regexp frame="none"
-    (随机)?(迪拉熊|dlx)(色图|st|nsfw)
+    (随机)?(迪拉熊|dlx)(色图|涩图|st|nsfw)
     ```
     <details>
     <summary>示例</summary>
@@ -50,7 +50,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
   <TabItem label="视频">
     ```regexp frame="none"
-    (随机)?(迪拉熊|dlx)(视频|sp|v)
+    (迪拉熊|dlx)(随机)?(视频|sp|v)
     ```
     <details>
     <summary>示例</summary>
