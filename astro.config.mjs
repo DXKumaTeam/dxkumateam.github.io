@@ -56,6 +56,8 @@ export default defineConfig({
                             items: [
                                 { label: '排卡', link: '/user-guide/queue/' },
                                 { label: '开字母', link: '/user-guide/wordle/' },
+                                { label: '图库', link: '/user-guide/gallery/' },
+                                { label: '星星', link: '/user-guide/star/' },
                             ],
                         },
                     ],
