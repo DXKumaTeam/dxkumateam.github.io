@@ -84,7 +84,7 @@ bun run preview
 
 欢迎为迪拉熊Bot的文档做出贡献。你可以通过以下方式参与：
 
-1. 在 [源域Code](https://code.srcz.one/ProjectKuma/website) 上提交 Issue 或 Pull Request
+1. 在 [GitWorkshop](https://gitworkshop.dev/dev@dxkuma.bot/website) 上提交 Issue 或 Pull Request
 2. 点击任意页面右上角的"编辑此页"链接直接编辑
 
 ## 📄 开源协议

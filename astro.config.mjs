@@ -20,14 +20,14 @@ export default defineConfig({
                     lang: 'zh-CN',
                 },
             },
-            social: [{ icon: 'codeberg', label: '源域Code', href: 'https://code.srcz.one/ProjectKuma' }],
+            social: [{ icon: 'nostr', label: 'GitWorkshop', href: 'https://gitworkshop.dev/dev@dxkuma.bot' }],
             editLink: {
-                baseUrl: 'https://code.srcz.one/ProjectKuma/website/_edit/main',
+                baseUrl: 'https://gitworkshop.dev/dev@dxkuma.bot/dxkuma-bot/tree/main',
             },
             lastUpdated: true,
             plugins: [
                 lucode({
-                    footerText: "迪拉熊Bot团队呈现 [Starlight](https://starlight.astro.build/)提供支持 由[Codeberg Pages](https://codeberg.page)提供托管 本站内容采用[署名—相同方式共享 4.0 协议国际版](https://creativecommons.org/licenses/by-sa/4.0/)授权 本项目与华立科技及世嘉飞舞无关",
+                    footerText: "迪拉熊Bot团队呈现 [Starlight](https://starlight.astro.build/)提供支持 本站内容采用[署名—相同方式共享 4.0 协议国际版](https://creativecommons.org/licenses/by-sa/4.0/)授权 本项目与华立科技及世嘉飞舞无关",
                 }),
             ],
             customCss: [
