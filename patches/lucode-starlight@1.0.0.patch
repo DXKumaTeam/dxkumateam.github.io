@@ -1,20 +1,21 @@
 diff --git a/components/overrides/parts/Drawer.astro b/components/overrides/parts/Drawer.astro
-index 4a157c14894dd8235288da978e4b3aae032f5d4d..b125881f7ae89631dd1ec74b5042ef45d37b8375 100644
+index 04171d29b1983a79f62a160fd096dd350a37825c..ccfb40fe10ff5ccfae293822d6bfbd72e1f81933 100644
 --- a/components/overrides/parts/Drawer.astro
 +++ b/components/overrides/parts/Drawer.astro
-@@ -1,10 +1,9 @@
- ---
- import userConfig from 'virtual:lucode-starlight-config';
- import { getTranslation } from './NavBar.astro';
-+import SidebarSublist from './SidebarSublist.astro';
+@@ -3,11 +3,10 @@ import userConfig from 'virtual:lucode-starlight-config';
+ import starlightConfig from 'virtual:starlight/user-config';
  import { getRelativeLocaleUrl } from 'astro:i18n';
- const { sidebar } = Astro.locals.starlightRoute;
--
--const currentPath = Astro.url.pathname;
- ---
+ import { createLocaleLookup, resolveNavLabel } from '../../../core/i18n';
++import SidebarSublist from './SidebarSublist.astro';
  
- <div popover="auto" id="drawer">
-@@ -41,29 +40,7 @@ const currentPath = Astro.url.pathname;
+ const { sidebar, lang, locale } = Astro.locals.starlightRoute;
+ 
+-const currentPath = Astro.url.pathname;
+-
+ const localeKeys = createLocaleLookup({
+     lang,
+     locale: Astro.currentLocale ?? locale,
+@@ -47,29 +46,7 @@ const localeKeys = createLocaleLookup({
              </div>
  
              <div class="links-docs">
@@ -45,7 +46,7 @@ index 4a157c14894dd8235288da978e4b3aae032f5d4d..b125881f7ae89631dd1ec74b5042ef45
              </div>
          </div>
      </div>
-@@ -175,31 +152,39 @@ const currentPath = Astro.url.pathname;
+@@ -181,31 +158,39 @@ const localeKeys = createLocaleLookup({
          gap: calc(var(--spacing) * 2);
      }
  
