@@ -94,7 +94,6 @@ export default defineConfig({
                                 { label: '查分器服务（柠檬熊熊）', link: '/changelog/lemonkuma/' },
                             ],
                         },
-                        { label: '原“官B版”', link: '/changelog/qq/' },
                     ],
                 },
                 {
