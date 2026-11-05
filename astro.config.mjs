@@ -7,6 +7,9 @@ import { satteri } from '@astrojs/markdown-satteri';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://www.dxkuma.bot',
+    markdown: {
+        processor: satteri(),
+    },
     integrations: [
         starlight({
             title: '迪拉熊Bot',
@@ -32,13 +35,12 @@ export default defineConfig({
             ],
             customCss: [
                 '@fontsource-variable/noto-sans-sc/wght.css',
+                '@fontsource-variable/noto-serif-sc/wght.css',
+                '@fontsource-variable/cascadia-code/wght.css',
                 './src/styles/custom.css',
             ],
             components: {
                 Head: './src/components/Head.astro',
-            },
-            markdown: {
-                processor: satteri(),
             },
             sidebar: [
                 {
