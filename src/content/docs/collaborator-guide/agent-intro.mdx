@@ -1,0 +1,63 @@
+---
+title: 简介
+description: 迪拉熊智能体（dxkuma-agent）项目简介
+---
+
+## 概述
+
+**迪拉熊智能体**（仓库名`dxkuma-agent`）是一个独立的 QQ 智能体项目：单一人格贯穿所有场合，每个聊天是一个互相隔离的"场合"，长期记忆按用户与会话键跨场合共享。它面向包括陌生人在内的所有 QQ 用户开放，是迪拉熊在群聊与私聊里的公共存在。
+
+技术上，它是一个 **nonebot2 harness**：nonebot 负责入口、调度与记忆，真正的"思考"由 [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) 以子进程拉起 Claude Code 可执行文件完成，一个回合就是一次全新的 SDK 会话。它不追求与旧实现共用代码，只搬运对外行为和对应的纯函数测试。
+
+## 与迪拉熊Bot的关系
+
+迪拉熊Bot里曾经的"迪拉熊智能体"（RP对话）已经下线。现在智能体是**独立仓库、独立进程、独立部署**的项目，与[迪拉熊Bot前端](/collaborator-guide/bot-intro/)不共享代码：Bot 只保留查分、排卡、图库等指令型功能，智能体则负责对话、记忆与主动行为。两者可以并存，但运维上互不依赖。
+
+## 设计来源与验收基准
+
+本项目的规格移植自旧规格，按条逐一定性：保留、改形、重写或作废。当前仓库内有 33 条 ADR（其中 2 条已作废），覆盖记忆、情感态、沉默时机、崩溃恢复、安全基线等全部机制。
+
+[`docs/design.md`](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/design.md)是**验收基准**：实现与设计文档冲突时，先改文档再改代码。新决策必须开新 ADR，不允许在代码里悄悄偏离。
+
+## 现状
+
+:::caution[开发中]
+项目尚未接入真机 QQ，也没有上线。
+:::
+
+- 门 0（骨架）、门 1（反应式回合）、门 2（记忆全量）、门 3（存在感）、门 4（能动性）已完成验收，验收记录见仓库`docs/gate*-acceptance.md`。
+- 门 5（反思、漂移守护、委托、跨平台拉取、贴纸、多模态）与门 6（成本、`/why` 族、压测、审计、reef 移植）仍在进行中。
+- 真机冒烟清单（15 步）已经写好，等待真实 QQ 账号与 OneBot 11 实现就位后执行。
+
+各门状态变化很快，以仓库里的验收文档与 README 为准。
+
+## 规模目标
+
+已知会话 2k+，目标并发 50，单机单容器；陌生人私聊开放，按分层配额限流。worker 并发上限 64，同时活跃会话上限 200。
+
+## 明确不做
+
+- 不保留旧项目的通道、dev flag、GrowthBook 注入、tmux、`--bg`、attach、常驻单会话。
+- 不保留"本我"（家会话、日记、家目录语义）、监护审批、模型侧原生 Cron。
+- 不持久化用户原文、不注入摘要块——原文只在审计转录里保留 30 天。
+
+## 技术栈
+
+- **框架**：[NoneBot2](https://v2.nonebot.dev/)；适配器边界预留`nonebot-plugin-alconna`、`nonebot-plugin-uninfo`、`nonebot-plugin-all4one`，首个接入为 OneBot 11
+- **回合底物**：[`claude-agent-sdk`](https://github.com/anthropics/claude-agent-sdk-python)，可替换为同契约的 reef 可执行文件
+- **存储**：生产 PostgreSQL + Qdrant；开发 SQLite + sqlite-vec
+- **环境要求**：Python >= 3.15
+- **包管理**：[uv](https://github.com/astral-sh/uv)
+
+## 仓库与许可
+
+源码托管在 GitHub：[DXKumaTeam/dxkuma-agent](https://github.com/DXKumaTeam/dxkuma-agent)，采用 AGPL-3.0-or-later 协议。行为规格移植自旧规格，沿用同一许可。
+
+仓库内的相关文档：
+
+- [设计文档](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/design.md)
+- [ADR 索引](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/adr/README.md)
+- [可执行契约](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/contract-cli.md)
+- [真机冒烟清单](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/smoke-real-platform.md)
+
+继续阅读：[架构](/collaborator-guide/agent-architecture/)、[指令与运维](/collaborator-guide/agent-commands/)、[开发与验收](/collaborator-guide/agent-dev/)。

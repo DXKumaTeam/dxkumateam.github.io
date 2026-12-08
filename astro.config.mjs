@@ -10,6 +10,9 @@ export default defineConfig({
     markdown: {
         processor: satteri(),
     },
+    redirects: {
+        '/collaborator-guide/arise-intro/': '/collaborator-guide/agent-intro/',
+    },
     integrations: [
         starlight({
             title: '迪拉熊Bot',
@@ -110,9 +113,12 @@ export default defineConfig({
                             ],
                         },
                         {
-                            label: '智能体框架',
+                            label: '迪拉熊智能体',
                             items: [
-                                { label: '简介', link: '/collaborator-guide/arise-intro/' },
+                                { label: '简介', link: '/collaborator-guide/agent-intro/' },
+                                { label: '架构', link: '/collaborator-guide/agent-architecture/' },
+                                { label: '指令与运维', link: '/collaborator-guide/agent-commands/' },
+                                { label: '开发与验收', link: '/collaborator-guide/agent-dev/' },
                             ],
                         },
                         {

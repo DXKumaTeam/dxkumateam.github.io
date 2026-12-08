@@ -1,0 +1,53 @@
+---
+title: 指令与运维
+description: 迪拉熊智能体的斜杠指令、权限与可观测性
+---
+
+智能体以对话为主，指令只服务于排查和治理，全部使用`/`前缀。除特别注明外，指令都在**私聊**使用。
+
+## 触发方式
+
+- 私聊：任何消息都会进入回合。
+- 群聊：只有 @ 它、或回复它的消息才会进入回合；其余消息在开启插句嘴后只参与能量窗口判断。
+- 斜杠指令由独立 matcher 处理，不需要 @。
+
+## 指令一览
+
+| 指令 | 作用 | 可用范围 | 权限 |
+| --- | --- | --- | --- |
+| `/forget` | 清空本会话的短期上下文；画像与长期记忆只降权不物理删除 | 私聊 | 本人 |
+| `/why` | 输出本会话最近一次门控的判定、得分/阈值、情感态与解锁状态 | 私聊 | 本人 |
+| `/why_query <query> [@valence,energy]` | 假设性检索：给候选记忆分维度打分，不产生回合；无 embedding 时回退字面匹配 | 私聊 | 本人 |
+| `/revoke` | 撤回它的一条消息；不带引用时撤回本会话最近一条 | 私聊或群聊 | 本人；群里只有监护人 |
+| `/consent on\|off` | 同意或撤回跨平台公开资料拉取 | 私聊 | 本人 |
+| `/setsticker on\|off` | 开关本会话的贴纸学习 | 私聊或群聊 | 本人；群里只有监护人 |
+| `/setslowinterrupt on\|off` | 开关本群的插句嘴 | 群聊 | 群管理员或群主 |
+| `/cost` | 查看当日与近 30 天的成本汇总、各池上限 | 私聊 | 本人 |
+| `/audit [条数] [chat=…] [kind=…]` | 读取最近审计摘要，默认 50 条，最多 200 条 | 私聊 | 监护人 |
+| `/audit export …` | 把同样的审计结果导出为 JSONL，落在`DXKUMA_AUDIT_EXPORT_DIR`（默认`data/audit`） | 私聊 | 监护人 |
+| `/admin list` | 列出监护人 | 私聊 | 监护人 |
+| `/admin add <qq>` / `/admin remove <qq>` | 增删监护人 | 私聊 | 监护人 |
+
+:::note[监护人名单为空时]
+名单为空时**任何人都可以管理**，先`add`一个才能锁住。`DXKUMA_ADMIN_IDS`只在名单为空时做初始播种。
+:::
+
+## 成本治理
+
+成本按六个池分别记账：reply、proactive、reflection、multimodal、embedding、delegate。上限的单位是"点数"，1 次调用记 1 点、每 1k token 记 1 点，比较"次数 + tokens/1000"，设 0 为无限。reply 与 proactive 走前台，优先保 reply。
+
+各池到顶时按池跳过或拒绝对应工作，并写`cost_rejected`审计；委托另有`delegate_over_budget`。`/cost`只读、只私聊、不回显历史明细。
+
+## 可观测性
+
+- **决策快照**：每次主动开口、沉默或回复都会记录门控各级得分、级二裁决、注入条目、情感态与预算余量，每会话默认保留 50 条，`/why`读最近一次。
+- **审计**：每回合、工具调用、权限拒绝、commit、刹车都写结构化审计，保留 30 天，仅监护人可读，不进上下文。
+- **日志关键字**：`round_ack`、`commit`、`gate_silent`、`cost_rejected`、`callback_dead`。
+
+## 回滚与降级
+
+- 关氛围能力：群里`/setslowinterrupt off`，会话里`/setsticker off`，私聊`/consent off`。
+- 干净重来：开发环境停止进程后删除`data/dxkuma.db`与`data/dxkuma-vec.db`；生产环境回滚迁移`uv run alembic downgrade base`。
+- 凭证轮换：OneBot token 与 Anthropic 凭证。
+
+更多排障步骤见仓库[真机冒烟清单](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/smoke-real-platform.md)。

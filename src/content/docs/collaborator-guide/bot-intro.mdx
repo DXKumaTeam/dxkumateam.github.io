@@ -17,7 +17,7 @@ description: 迪拉熊Bot前端架构简介
 早期普通侧（原`dxkuma-bot-ob11`）与官B侧（原`dxkuma-bot-qq`）是两个独立仓库、独立部署。2026/8/10两者合并进同一个代码库，`dxkuma-bot-ob11`与`dxkuma-bot-qq`均已脱离生产环境，不再是需要分别维护的两个机器人。2026/8/17官B侧功能补齐后，两侧指令集与功能覆盖已经高度一致，触发写法也完全相同：QQ官方机器人平台不再局限于只推送@了Bot的消息（开启了`GROUP_MESSAGE_CREATE`全量群消息事件），所以官B侧和普通侧一样可以裸文本直接触发指令（如`dlx50`），不需要先@迪拉熊。少数指令仍受协议本身限制只能单侧使用（例如戳一戳、被动退群回复），会在对应指令文档里单独标注。
 
 :::note[注意]
-"迪拉熊智能体"（RP对话）不属于dxkuma-bot——它已经独立为一个新的宿主项目（dxkuma-agent），供[复生（arise）](/collaborator-guide/arise-intro/)使用，与这里描述的架构无关。
+"迪拉熊智能体"（RP对话）不属于dxkuma-bot——它已经独立为项目[dxkuma-agent](/collaborator-guide/agent-intro/)，与这里描述的架构无关。
 :::
 
 ## 技术栈

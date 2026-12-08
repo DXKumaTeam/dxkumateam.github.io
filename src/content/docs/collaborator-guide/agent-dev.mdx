@@ -1,0 +1,98 @@
+---
+title: 开发与验收
+description: 迪拉熊智能体的本地运行、测试与迁移门
+---
+
+## 环境要求
+
+- Python >= 3.15（推荐交给 uv 管理）
+- [uv](https://github.com/astral-sh/uv)
+- 一个可执行的 Claude Code 与可用鉴权：`DXKUMA_CC_BIN` 指向可执行文件，运行时需要 `ANTHROPIC_BASE_URL` 与 `ANTHROPIC_AUTH_TOKEN`（或 `apiKeyHelper`）
+- OneBot 11 实现（NapCat、Lagrange 等），支持自定义 `Authorization: Bearer <token>` 与 `X-Self-ID` 请求头
+- 可选：侧路模型（`DXKUMA_SIDE_MODEL` / `DXKUMA_SIDE_API_KEY`）用于媒体描述、贴纸识别与反思；embedding（`DXKUMA_EMBEDDING_URL` / `DXKUMA_EMBEDDING_API_KEY`）
+
+## 本地启动
+
+```bash
+uv sync
+```
+
+在仓库根目录建`.env`（已 gitignore），至少填入：
+
+```dotenv
+DRIVER=~fastapi
+HOST=127.0.0.1
+PORT=8080
+ONEBOT_V11_ACCESS_TOKEN=<随机长串>
+DXKUMA_ADMIN_IDS=<管理员QQ>
+DXKUMA_CC_BIN=claude
+```
+
+然后：
+
+```bash
+uv run python bot.py
+```
+
+OneBot 实现连`ws://127.0.0.1:8080/onebot/v11/ws`，Authorization Bearer 使用同一 token。
+
+启动成功的信号是日志出现`Bot <self_id> connected`与`Application startup complete`。403 表示 token 不符，1008 `Missing X-Self-ID` 表示实现没有发送该头。
+
+## 存储后端
+
+- **开发**：`DXKUMA_ENV` 默认`dev`，结构化数据用`data/dxkuma.db`（SQLite，启动自动建表），向量用`data/dxkuma-vec.db`（sqlite-vec），不需要外部服务。
+- **生产**：`DXKUMA_ENV=prod` 强制`DXKUMA_PG_DSN`为 PostgreSQL 且必须设`DXKUMA_QDRANT_URL`；先`uv run alembic upgrade head`。
+- 开发环境也可以单独设`DXKUMA_PG_DSN` / `DXKUMA_QDRANT_URL`切回外部服务；`DXKUMA_VEC_DB_PATH`可改本地向量库位置。
+- SQLite 后端是单实例的：不要多进程共享同一个`data/`目录。
+
+完整配置项见仓库 [README](https://github.com/DXKumaTeam/dxkuma-agent#环境)。
+
+## 测试
+
+```bash
+# 单测（不需要任何外部服务）
+uv run pytest -m "not contract and not integration"
+
+# 静态检查
+uv run ruff check .
+uv run ty check .
+```
+
+- **契约测试**（`-m contract`）需要真实`claude`与鉴权；旁路用例另需`DXKUMA_SIDE_MODEL`，embedding 契约另需`DXKUMA_EMBEDDING_URL` / `DXKUMA_EMBEDDING_API_KEY`；视觉网关不支持时 xfail。
+- **集成测试**（`-m integration`）需要真实 Postgres 与 Qdrant，`DXKUMA_ENV=prod`，并用`DXKUMA_TEST_PG_DSN` / `DXKUMA_TEST_QDRANT_URL`指向测试实例。CI 会起服务执行。
+- 底物契约在`docs/contract-cli.md`，CI 对`claude`与 reef 各跑一套冒烟；reef 二进制缺失时如实跳过。
+
+## 迁移门
+
+每个门都必须**单测全绿 + 真机冒烟 + 对应 ADR 验收项**，不过不进下一门：
+
+0. 骨架：仓/CI/schema/adapter/runner/reef 契约/回合状态机/sent log/审计/commit schema
+1. 反应式：入口 → 防抖 → 最小闸 → 回合 → reply → commit → embed → 归档；崩溃恢复
+2. 记忆全量：四因子召回/画像/事件/关系/别名/敏感/遗忘/归档/`search_memory`
+3. 存在感：情感/沉默/已读延迟/打字/linger/门控/冷启动
+4. 能动性：drive tick/自发目标/追问/状态/插句嘴
+5. 反思/漂移/委托/跨平台拉取/贴纸/多模态
+6. 运营加固：成本/`/why` 族/压测/审计/reef 移植
+
+当前 0–4 已完成，5–6 进行中；验收证据逐门记录在仓库`docs/gate*-acceptance.md`。
+
+## 真机冒烟
+
+清单共 15 步，覆盖私聊、防抖、引用、群内寻址、插句嘴开关、戳一戳与表情回应、重启召回、图片、权限、`/why`族、撤回、`/forget`、断线重连与预算耗尽。执行前准备专用 bot 号与管理员号，执行后把结果回填到门 0 / 门 4 的验收文档。
+
+完整步骤、取证与回滚见仓库[真机冒烟清单](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/smoke-real-platform.md)。
+
+## 已知限制（照实记录，不计失败）
+
+- 在线/输入 notice 依赖 OneBot 实现是否推送；不推送时对应状态没有数据。
+- 视觉网关可能超时（契约 xfail），超时不等于回合失败，应有占位。
+- Windows 没有原生沙盒，回合内可能报错降级。
+- reef 二进制缺失时，契约只跑`claude`。
+- 调度里的目标并发与排队等待提示尚未接入（见[架构](/collaborator-guide/agent-architecture/)）。
+
+## 仓库文档
+
+- [设计文档](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/design.md)（验收基准）
+- [ADR 索引](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/adr/README.md)
+- [可执行契约](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/contract-cli.md)
+- [Issue 跟踪约定](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/agents/issue-tracker.md)

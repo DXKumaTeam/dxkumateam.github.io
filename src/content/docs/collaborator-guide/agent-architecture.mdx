@@ -1,0 +1,99 @@
+---
+title: 架构
+description: 迪拉熊智能体的回合、记忆、存在感与治理架构
+---
+
+## 边界与底物
+
+`dxkuma-agent` 是**单进程单容器**的部署单元：入口、调度、runner、记忆全部在同一个 asyncio 进程里，Claude Agent SDK 拉起的子进程只是 worker。核心模块不 import nonebot 与任何适配器，平台差异全部收在适配器边界内；适配器不固定，OneBot 11 是首个接入，未覆盖的适配器才写原生分支。
+
+回合是唯一的处理单位。每个回合都会新开一个 SDK 会话，跑完即归档释放，不跨回合 resume，也不注入转录——连续性靠落库的记忆，而不是上下文。
+
+## 回合生命周期
+
+```mermaid
+flowchart TD
+    ev["适配器事件 / 调度作业 / Callback"] --> gate1["级一门控（零 LLM）"]
+    gate1 -->|过| delay["已读延迟窗 f(energy)"]
+    delay -->|窗尽| q["每 chat 单飞队列"]
+    q --> w["worker（并发上限）"]
+    w --> ctx["快照渲染：人格系统提示 + 记忆前导 + 本批消息"]
+    ctx --> sdk["SDK 会话（新进程）"]
+    sdk --> tools["工具循环：reply/平台/记忆/委托"]
+    tools --> brake{"实质轮刹车"}
+    brake -->|6| note["尾注：委托复杂任务、尽快 reply"]
+    brake -->|10| only["只许 reply/commit"]
+    tools --> sends["发送（节奏、速率预算、sent log）"]
+    sends --> commit["commit_memory（Stop 闸强制）"]
+    commit --> embed["批量 embedding ≤16"]
+    embed --> archive["归档 + 审计"]
+    archive --> rel["释放 worker"]
+```
+
+- **阶段固定**：`assemble → sdk → tools → sends → commit → embed → archive`，不允许旁路插入额外模型调用（崩溃恢复与压缩除外）。
+- **级一门控**：零 LLM，只做自我回环、去重、空消息与寻址判断。私聊一律放行；群里只有 @ 或回复它时才放行，其余消息走插句嘴（opt-in）。
+- **批处理**：同一 chat 的突发消息按防抖合并（默认 0.8 秒），随后经过按情感能量缩放的已读延迟窗——私聊封顶 6 秒、群聊 20 秒、冷启动 5 秒。
+- **并发**：每 chat 单飞，worker 信号量 64，同时活跃会话上限 200，超出直接拒绝（`QueueFull`）。设计口径里的"目标并发 50"与"排队 60 秒回忙"目前只有配置项，尚未参与调度。
+- **刹车**：按"实质轮"计数（reply、发送、贴纸、语音、文件、打字、自撤编辑、点赞、派发、commit 等占用的一轮）。第 6 轮由钩子尾注提醒收尾，第 10 轮只允许 reply、react、poke 与 commit；墙钟 120 秒中断，`max_turns=50` 仅作安全网。模型不回复是预期，机制不会代发。
+- **发送**：`reply` / `send` 等多态工具，每回合硬顶 4 条（可配），另有速率预算兜底，失败的发送下一回合回灌。
+- **Commit 闸**：`Stop` 钩子检查最后一条发送之后是否已有成功 commit，没有就阻塞补一轮；连续失败标记 `ingest_degraded`，下一回合延迟开启直到恢复。模型不回复也必须 commit。
+- **崩溃语义**：批次一到立即 ack 入队，崩溃不重放；sent log 随发即持久，保证 at-most-once；重启后由审计转录补一次恢复 ingest，半截回复保留不撤回。
+
+## 记忆
+
+**原则：用户侧不留原文。** 每条用户消息在 commit 时被处理成记忆记录，原文只进 30 天的审计转录，不进上下文。
+
+- **记录类型**：`event`、`fact`、`relation`、`knowledge`、`skill`、`affect`、`intent`、`callback`、`action`、`sent`、`round`。没有 message 表、没有摘要块；只有助理原话以 `sent` 记录保留，否则接不上自己。
+- **Commit 负载**：importance、情绪、`resolved_subject`（回指解析，二元，`null` 时 fail-closed）与敏感分桶。一回合可多次 commit，以最后一次为准，必须覆盖本轮全部发送；校验失败会回错误让模型重试。
+- **注入**：人格系统提示固定不变；每回合快照按"画像/关系/情感态/距上次交互/未结 intent/提醒 → 近期 event → 最近 10 条 `sent` → 召回命中 → 触发注入"的顺序渲染，默认上限 6000 字符，批次消息附在最后。
+- **召回**：四因子 `recency × importance × relevance × mood_congruence`，默认权重 0.3 / 0.3 / 0.4 / 0，半衰期一天，取前 5；`search_memory` 工具可以绕过快照做按需检索。
+- **敏感**：写入侧打标＋类目硬覆盖，fail-closed；敏感条目封存来源上下文与私聊；关系边带"知情"标记。
+- **遗忘**：低 importance 加高年龄自然降权；`/forget` 清会话短期记录，画像与长期记忆只降权不物理删除；长期走遗忘曲线。
+- **Embedding**：每回合最多一次、最多 16 条，超出只存文本等下次补。
+- **归档与保留**：episodic 与 checkpoint 分 collection；非必要信息（`sent`、action、转录、决策、成本、普通日志）一律 30 天，必要信息保留至 `/forget` 或遗忘曲线。
+
+## 存在感
+
+情感态是全部拟人参数的中央调节器，三轴 valence / energy / dominance，快尺度按会话分钟级、慢尺度按用户与群天级，纯机械方程驱动，LLM 不写。
+
+- **统一触发**：全部触发源共用两级门与沉默预算；事件走全上下文，周期作业走 light 模式；冷启动有下限保护。
+- **沉默**：全局令牌桶预算＋沉默窗口（窗口内他人发言会撤销排队的延迟作业）＋本地兴趣门，阈值随情感态浮动。
+- **插句嘴**：群内 opt-in，被 @ 或回复后开启能量窗口，窗口内才可能对非寻址消息插话；未接话的内容不留存。
+- **其他**：已读延迟、打字节奏、linger（说完了还停留一小会）、私聊在线状态缩短冷场计时、距上次交互的时间感、昼夜能量 nudge。
+- **环境信号**：平台自送事件按环境信号分型，tier-1 速率 EMA 恒开，tier-2 显著候选进入 drive tick；易逝信号不入库。
+
+## 能动性
+
+- **Drive Tick**：调度作业，先做零 API 本地判断，再走门控，最后才起 light 回合；不与真人抢 lane，沉默会折进决策快照。
+- **意图与自发目标**：time / context 两种模式；私聊是主动行为的单一 recall 出口；自发目标由启发式给候选，由主模型在轮内决定。
+- **反思**：离线、批量，同类弱反馈聚合为单请求；步长有界、可撤回、可灰度；在线绝不做。
+- **漂移守护**：画像、技能、话题知识落库前过独立 judge，对照静态人格基线，fail-closed，批内一次。
+- **深挖委托**：独立后台 SDK 作业，自进程与独立并发池（全局 8、每 chat 1），任务上下文隔离，结果经 Callback 重入；`cancel_delegate_task` 可真正中断，真人消息按触发源抢占。
+- **跨平台拉取**：per-user 显式同意、自发目标触发、委托作业执行，两段抢占，产出只进画像。
+
+能动性一律以"衰减＋可抢占"为闸，不要求目标必达。
+
+## 平台抽象与降级
+
+设计上，入站事件统一归一化为 OneBot 12 形态，身份与会话信息取自 `uninfo`，富媒体与动作走 `UniMessage`，能力矩阵取自 alconna 支持表；当前首个接入是 OneBot 11 原生适配器，能力矩阵在适配器里声明。能力缺失时逐项降级：无编辑就撤回重发，无语音转文本，无引用就裸发，无贴纸转文本，无打字省略，文件受发送预算限制。
+
+交互原语是开放集合：kind 不写死，是否指向自己由适配器判断，入站渲染表未登记即丢弃，出站由 MCP 工具承载。媒体段先落盘，主模型支持就传路径，不支持则做一次兜底描述，再不行留占位；媒体本身不进记忆管线。
+
+## 安全与治理
+
+- **权限**：`permission_mode=auto`、`permission_prompts=none`，不设 `allowedTools` 白名单，只停用 Claude Code 原生 Cron 三件套。被模型问到的调用（沙盒外写、非沙盒重试、`curl|bash` 等）一律自动拒绝，模型自行降级或说"弄不了"。
+- **沙盒**：强制 `enabled`＋`failIfUnavailable`＋`autoAllowBashIfSandboxed`，网络白名单加 `strictAllowlist`；非致命问题按列表返回。缺网络白名单或未开 strict 会直接拒绝启动。
+- **Auto mode 分类器**：`CLAUDE_CODE_AUTO_MODE_MODEL=deepseek-flash`、`CLAUDE_CODE_AUTO_MODE_SERVER=0`；不可用时回落 Manual 加全拒绝。
+- **安全基线**：固定文本置自定义系统提示最前，零部署定制，反虚构条款保留。
+- **审计**：每次回合、工具调用、权限拒绝、commit、刹车都写结构化审计，保留 30 天，仅监护人可读，不进上下文。
+- **隐私**：非必要信息 30 天，必要信息至 `/forget`；敏感桶 fail-closed；私聊与群场合隔离。
+
+## 存储
+
+生产环境强制 PostgreSQL + Qdrant：结构化数据在 Postgres（`chat`、`event`、`fact`、`relation`、`sent`、`round`、`decision`、`audit`、`cost`、`scheduled_job` 等表），向量在 Qdrant 的 episodic 与 checkpoint 两个 collection，维度建库时冻结。迁移用 Alembic，schema 变更必须带 down。
+
+开发环境默认 SQLite + sqlite-vec，启动时自动建表，无需外部服务；也可单独设 `DXKUMA_PG_DSN` / `DXKUMA_QDRANT_URL` 切回外部服务。SQLite 后端不要多进程共享同一个 `data/` 目录。
+
+---
+
+完整的机制细节与逐条决策记录见仓库 [`docs/design.md`](https://github.com/DXKumaTeam/dxkuma-agent/blob/main/docs/design.md) 与 [`docs/adr/`](https://github.com/DXKumaTeam/dxkuma-agent/tree/main/docs/adr)。
