@@ -59,6 +59,7 @@ export default defineConfig({
                         {
                             label: '功能介绍',
                             items: [
+                                { label: '迪拉熊智能体', link: '/user-guide/agent/' },
                                 { label: '排卡', link: '/user-guide/queue/' },
                                 { label: '开字母', link: '/user-guide/wordle/' },
                                 { label: '图库', link: '/user-guide/gallery/' },
