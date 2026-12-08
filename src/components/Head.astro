@@ -4,6 +4,9 @@ import Default from '@astrojs/starlight/components/Head.astro';
 
 <Default><slot /></Default>
 
+<meta name="theme-color" content="#f4fbfc" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#131a2b" media="(prefers-color-scheme: dark)" />
+
 <script>
     import '../scripts/mermaid';
 </script>
