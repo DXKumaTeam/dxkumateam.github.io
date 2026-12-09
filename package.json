@@ -8,6 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "assets": "bun scripts/generate-assets.ts",
     "astro": "astro"
   },
   "dependencies": {
