@@ -155,7 +155,7 @@ html header.header {
 }
 
 html .site-title img {
-  width: 2.2rem;
+  width: auto;
   height: 2.2rem;
 }
 
@@ -169,6 +169,32 @@ html .site-title span {
 }
 
 html .site-title:hover {
+  color: var(--sl-color-text-accent);
+}
+
+html .header-nav {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: 0.5rem;
+  font-size: var(--sl-text-sm);
+}
+
+@media (min-width: 64rem) {
+  html .header-nav {
+    display: flex;
+  }
+}
+
+html .header-nav a {
+  padding: 0.25rem 0.5rem;
+  color: var(--sl-color-white);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html .header-nav a:hover {
   color: var(--sl-color-text-accent);
 }
 
