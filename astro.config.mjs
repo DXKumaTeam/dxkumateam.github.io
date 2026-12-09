@@ -168,6 +168,7 @@ export default defineConfig({
                             label: '绘图后端',
                             items: [
                                 { label: '简介', link: '/collaborator-guide/drawer-intro/' },
+                                { label: 'DSL 格式', link: '/collaborator-guide/dsl-format/' },
                             ],
                         },
                         {

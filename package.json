@@ -9,6 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "assets": "bun scripts/generate-assets.ts",
+    "check": "bun scripts/check.ts",
+    "verify": "bun run build && bun run check",
     "astro": "astro"
   },
   "dependencies": {
