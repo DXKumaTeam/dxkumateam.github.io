@@ -75,6 +75,8 @@ export default defineConfig({
             editLink: {
                 baseUrl: 'https://github.com/DXKumaTeam/dxkumateam.github.io/edit/main/',
             },
+            // 侧边栏只显示当前页面所属的一级分区；见 src/routeData.ts。
+            routeMiddleware: './src/routeData.ts',
             lastUpdated: true,
             customCss: [
                 '@fontsource-variable/noto-sans-sc/wght.css',
