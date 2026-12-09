@@ -3,9 +3,6 @@ title: 迪拉熊Bot
 description: 来自启程区域的白色小熊 面向舞萌DX玩家提供一站式服务
 template: splash # Remove or comment out this line to display the site sidebar on this page.
 hero:
-  announcement:
-    text: 普通侧、官B侧体验现已打通一致
-    link: https://qun.qq.com/qunpro/robot/qunshare?robot_appid=102613765&robot_uin=3889525249
   title: 来自启程区域的白色小熊
   tagline: 面向舞萌DX玩家提供一站式服务
   actions:
@@ -24,9 +21,12 @@ hero:
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
-import { ContainerSection } from 'lucode-starlight/components';
 
-<ContainerSection>
+<div class="container-section">
+
+<p class="home-announcement">
+    <a href="https://qun.qq.com/qunpro/robot/qunshare?robot_appid=102613765&robot_uin=3889525249">普通侧、官B侧体验现已打通一致 →</a>
+</p>
 
 <CardGrid>
     <Card title="专注查分" icon="magnifier">
@@ -43,4 +43,4 @@ import { ContainerSection } from 'lucode-starlight/components';
     </Card>
 </CardGrid>
 
-</ContainerSection>
+</div>

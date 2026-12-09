@@ -22,7 +22,7 @@
 - **Markdown处理器**：[@astrojs/markdown-satteri](https://github.com/withastro/astro)
 - **字体**：[@fontsource-variable/noto-sans-sc](https://fontsource.org/fonts/noto-sans-sc)
 - **包管理**：[Bun](https://bun.sh/)
-- **增强插件**：[lucode-starlight](https://github.com/withastro/astro)（页脚自定义等）
+- **主题**：站点自有样式（`src/styles/custom.css`）
 - **部署**：GitHub Pages
 
 ## 📦 快速开始

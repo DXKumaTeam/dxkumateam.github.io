@@ -182,6 +182,7 @@ html .sl-markdown-content a:not([class]) {
 /* hero */
 
 html[data-has-hero] .hero {
+  grid-template-columns: 100%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -258,7 +259,43 @@ html[data-has-hero] .hero .tagline {
 
 html[data-has-hero] .hero .actions {
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.8rem 1rem;
+}
+
+html[data-has-hero] .hero .stack {
+  align-items: center;
+  text-align: center;
+}
+
+html .container-section {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+html .container-section + .container-section {
+  margin-top: 3rem;
+}
+
+html .home-announcement {
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+html .home-announcement a {
+  display: inline-flex;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--dk-border);
+  color: var(--sl-color-text-accent);
+  font-size: var(--sl-text-sm);
+  text-decoration: none;
+}
+
+html .home-announcement a:hover {
+  border-color: var(--dk-teal-deep);
+  background: var(--dk-wash);
 }
 
 /* 按钮 */
@@ -330,28 +367,6 @@ html .card .icon {
   color: var(--sl-color-accent);
 }
 
-/* 页脚 */
-
-html .site-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-html .site-footer__meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 3rem;
-  margin-top: 3rem;
-  font-size: var(--sl-text-sm);
-  color: var(--sl-color-gray-3);
-}
-
-html .site-footer__meta > p:only-child {
-  margin-inline-start: auto;
-}
-
 /* 标题用衬线体 */
 
 html main h1,
@@ -367,14 +382,9 @@ html[data-has-hero] .sl-markdown-content h2 {
 
 /* 侧边栏当前页 */
 
-html .sidebar .entry-link[aria-current="page"] {
-  background: transparent;
-  color: var(--dk-paper);
-}
-
-html .sidebar .entry-link[aria-current="page"] .entry-link-inner {
+html .sidebar-content a[aria-current="page"] {
   border-radius: 0;
-  background-color: var(--dk-ink);
+  background: var(--dk-ink);
   color: var(--dk-paper);
 }
 
@@ -421,6 +431,14 @@ html[data-theme="dark"] .sl-markdown-content :not(pre) > code {
 }
 
 html .sl-markdown-content :is(.card, .sl-link-card) {
+  border-radius: 0;
+}
+
+html .pagination-links a,
+html .sl-menu-button,
+html .open-menu,
+html .close-menu,
+html mobile-starlight-toc summary {
   border-radius: 0;
 }
 
@@ -659,13 +677,13 @@ html[data-theme="dark"] .mascot-code code {
   color: oklch(84% 0.035 200);
 }
 
-html[data-theme="dark"] .sidebar .entry-link[aria-current="page"] .entry-link-inner {
-  background-color: oklch(79% 0.105 198);
+html[data-theme="dark"] .sidebar-content a[aria-current="page"] {
+  background: oklch(79% 0.105 198);
   color: oklch(17.5% 0.038 275);
 }
 
 @media (max-width: 47.9375rem) {
-  html .header-right {
+  html .right-group {
     min-width: 0;
     flex: 1;
   }

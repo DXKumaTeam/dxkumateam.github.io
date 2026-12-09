@@ -1,0 +1,33 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default />
+
+<p class="site-license">
+    迪拉熊Bot团队呈现
+    <a href="https://starlight.astro.build/">Starlight</a>提供支持
+    本站内容采用<a href="https://creativecommons.org/licenses/by-sa/4.0/">署名—相同方式共享 4.0 协议国际版</a>授权
+    本项目与华立科技及世嘉飞舞无关
+</p>
+
+<style>
+    .site-license {
+        margin: 0;
+        padding-bottom: 2.5rem;
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-sm);
+        max-width: 60ch;
+        margin-inline: auto;
+        text-align: center;
+        text-wrap: balance;
+    }
+
+    .site-license a {
+        color: inherit;
+    }
+
+    .site-license a:hover {
+        color: var(--sl-color-text-accent);
+    }
+</style>

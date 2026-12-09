@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import lucode from 'lucode-starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 
 // https://astro.build/config
@@ -31,11 +30,6 @@ export default defineConfig({
                 baseUrl: 'https://gitworkshop.dev/dev@dxkuma.bot/dxkuma-bot/tree/main',
             },
             lastUpdated: true,
-            plugins: [
-                lucode({
-                    footerText: "迪拉熊Bot团队呈现 [Starlight](https://starlight.astro.build/)提供支持 本站内容采用[署名—相同方式共享 4.0 协议国际版](https://creativecommons.org/licenses/by-sa/4.0/)授权 本项目与华立科技及世嘉飞舞无关",
-                }),
-            ],
             customCss: [
                 '@fontsource-variable/noto-sans-sc/wght.css',
                 '@fontsource-variable/noto-serif-sc/wght.css',
@@ -44,6 +38,7 @@ export default defineConfig({
             ],
             components: {
                 Head: './src/components/Head.astro',
+                Footer: './src/components/Footer.astro',
             },
             sidebar: [
                 {
