@@ -294,17 +294,6 @@ html[data-has-hero] .hero .stack {
   text-align: center;
 }
 
-html .container-section {
-  width: 100%;
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
-
-html .container-section + .container-section {
-  margin-top: 3rem;
-}
-
 html .home-announcement {
   margin: 0 auto 1.5rem;
   text-align: center;
