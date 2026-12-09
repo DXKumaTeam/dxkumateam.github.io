@@ -1,5 +1,6 @@
 {
-  "name": "dxkuma-website",
+  "name": "dxkuma-docs",
+  "private": true,
   "type": "module",
   "version": "1.0.0",
   "scripts": {

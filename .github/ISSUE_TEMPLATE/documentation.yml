@@ -1,0 +1,33 @@
+name: 内容更正
+description: 在不涉及站点故障的情况下报告错误或不清楚的文字。
+title: "[Content]: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 页面
+      description: 页面 URL 或仓库路径。
+      placeholder: https://www.dxkuma.bot/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 哪里不对？
+      description: 引用错误文字，或说明缺了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议改法
+      description: 拟用的措辞、示例或链接。
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 检查清单
+      options:
+        - label: 我查过最新页面，确认这段内容仍然如此。
+          required: true

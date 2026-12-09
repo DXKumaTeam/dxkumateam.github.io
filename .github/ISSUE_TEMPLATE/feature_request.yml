@@ -1,0 +1,33 @@
+name: 文档请求
+description: 提议新页面、新小节、示例或导航调整。
+title: "[Docs]: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 页面或小节
+      description: 应该放在哪里？尽量附现有页面链接。
+      placeholder: https://www.dxkuma.bot/...
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题
+      description: 对读者来说缺什么、哪里难懂？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 概述想要的页面、示例或措辞。
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 检查清单
+      options:
+        - label: 我查过最新文档，确认现有页面没有覆盖这一点。
+          required: true

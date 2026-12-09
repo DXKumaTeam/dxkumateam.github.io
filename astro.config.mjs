@@ -6,11 +6,9 @@ import { satteri } from '@astrojs/markdown-satteri';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://www.dxkuma.bot',
+    // 弯引号落到 CJK 字体上是全角宽度，英文正文里会裂开。
     markdown: {
-        processor: satteri(),
-    },
-    redirects: {
-        '/collaborator-guide/arise-intro/': '/collaborator-guide/agent-intro/',
+        processor: satteri({ features: { smartPunctuation: false } }),
     },
     integrations: [
         starlight({
@@ -25,9 +23,9 @@ export default defineConfig({
                     lang: 'zh-CN',
                 },
             },
-            social: [{ icon: 'nostr', label: 'GitWorkshop', href: 'https://gitworkshop.dev/dev@dxkuma.bot' }],
+            social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/DXKumaTeam' }],
             editLink: {
-                baseUrl: 'https://gitworkshop.dev/dev@dxkuma.bot/dxkuma-bot/tree/main',
+                baseUrl: 'https://github.com/DXKumaTeam/dxkumateam.github.io/edit/main/',
             },
             lastUpdated: true,
             customCss: [

@@ -1,0 +1,43 @@
+name: 文档或站点问题
+description: 报告坏页、错误内容或站点行为异常。
+title: "[Bug]: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 页面
+      description: 出问题页面的 URL。
+      placeholder: https://www.dxkuma.bot/...
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么？
+      description: 写清实际表现与预期表现。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现方式
+      description: 步骤、命令或截图。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 站点问题写浏览器与系统；纯内容问题可留空。
+      placeholder: Firefox 143 / Windows 11
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 检查清单
+      options:
+        - label: 我查过最新页面，确认问题仍然存在。
+          required: true
+        - label: 报告里没有密钥或个人信息。
+          required: true
