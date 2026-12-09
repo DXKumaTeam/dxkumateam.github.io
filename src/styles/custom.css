@@ -14,6 +14,8 @@ html:root {
     monospace;
 
   --radius: 0;
+  --pagefind-ui-border-radius: 0;
+  --pagefind-ui-image-border-radius: 0;
 
   --dk-ink: oklch(27.5% 0.125 277);
   --dk-ink-soft: oklch(42% 0.1 273);
@@ -120,15 +122,50 @@ html:root[data-theme="dark"] {
   --popover-foreground: oklch(96% 0.015 195);
 }
 
-/* 直角 */
+/* 方角：Starlight 自带的圆角全部清零 */
+
 html .sl-link-button,
+html .sl-badge,
+html .sl-link-card,
 html .card,
-html button[data-open-modal],
+html .card .icon,
+html code,
 html .expressive-code .frame,
 html .expressive-code pre,
-html code,
+html .pagination-links a,
+html .sidebar a,
+html .sidebar summary,
+html nav[aria-labelledby='starlight__on-this-page'] a,
+html nav[aria-labelledby='starlight__on-this-page--mobile'] a,
+html nav[aria-labelledby='starlight__on-this-page--mobile'] .toggle,
+html site-search dialog,
+html site-search button[data-open-modal],
+html site-search button[data-open-modal] > kbd,
+html button[popovertarget='starlight__sidebar'],
+html .sl-menu-button,
+html .open-menu,
+html .close-menu,
+html mobile-starlight-toc summary,
 html :where(.sl-markdown-content) :where(blockquote, table) {
   border-radius: 0;
+}
+
+html .sl-steps > li::before {
+  border-radius: 0;
+}
+
+html starlight-file-tree .highlight {
+  border-radius: 0;
+}
+
+/* 代码框的圆角是「设定值 + 边框宽度」，抵消边框才真正是 0。 */
+html .expressive-code {
+  --ec-brdRad: -1px;
+  --ec-frm-edTabBrdRad: -1px;
+}
+
+html #starlight__search {
+  --sl-search-corners: 0;
 }
 
 html body {
