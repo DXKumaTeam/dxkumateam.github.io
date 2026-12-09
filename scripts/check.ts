@@ -62,8 +62,16 @@ const autoDirs = [...config.matchAll(/directory:\s*'([^']+)'/g)].map((m) => m[1]
 const covered = (id: string) =>
     seen.has(`/${id}/`) || autoDirs.some((dir) => id === dir || id.startsWith(`${dir}/`));
 
+const hidden = new Set<string>();
 for (const id of ids) {
-    if (id === 'index' || id === '404' || id === 'credits') continue;
+    const text = await readFile(path.join(DOCS, `${id}.mdx`), 'utf8').catch(() =>
+        readFile(path.join(DOCS, `${id}.md`), 'utf8'),
+    );
+    if (/^---[\s\S]*?sidebar:\s*\n\s+hidden:\s*true[\s\S]*?---/.test(text)) hidden.add(id);
+}
+
+for (const id of ids) {
+    if (id === 'index' || id === '404' || id === 'credits' || hidden.has(id)) continue;
     if (!covered(id)) errors.push(`页面未挂侧边栏：${id}`);
 }
 
